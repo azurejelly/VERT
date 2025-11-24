@@ -63,10 +63,10 @@ jobs:
                   cache-from: type=gha
                   cache-to: type=gha,mode=max
                   build-args: |
-                      PUB_ENV=production
+                      PUB_ENV=${{ vars.PUB_ENV || 'production' }}
                       PUB_HOSTNAME=${{ vars.PUB_HOSTNAME || '' }}
                       PUB_PLAUSIBLE_URL=${{ vars.PUB_PLAUSIBLE_URL || '' }}
-                      PUB_VERTD_URL=https://vertd.vert.sh
-                      PUB_DISABLE_ALL_EXTERNAL_REQUESTS=false
-                      PUB_DONATION_URL=https://donations.vert.sh
-                      PUB_STRIPE_KEY=pk_live_51RDVmAGSxPVad6bQwzVNnbc28nlmzA30krLWk1fefCMpUPiSRPkavMMbGqa8A3lUaOCMlsUEVy2CWDYg0ip3aPpL00ZJlsMkf2
+                      PUB_VERTD_URL=${{ vars.PUB_VERTD_URL }}
+                      PUB_DISABLE_ALL_EXTERNAL_REQUESTS=${{ vars.PUB_DISABLE_ALL_EXTERNAL_REQUESTS }}
+                      PUB_DONATION_URL=${{ vars.PUB_DONATION_URL }}
+                      PUB_STRIPE_KEY=${{ vars.PUB_STRIPE_KEY }}
